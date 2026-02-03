@@ -1,0 +1,52 @@
+ALGORITHM sentence_analysis
+
+VARIABLES
+    char : CHARACTER
+    length : INTEGER
+    word_count : INTEGER
+    vowel_count : INTEGER
+    in_word : BOOLEAN
+
+BEGIN
+    // Initialize counters
+    length ← 0
+    word_count ← 0
+    vowel_count ← 0
+    in_word ← FALSE
+    
+    DISPLAY "Enter a sentence ending with a period:"
+    
+    // Read character by character
+    REPEAT
+        READ char
+        length ← length + 1
+        
+        // If it's not the period, continue analysis
+        IF char ≠ '.' THEN
+            
+            // Check if it's a vowel
+            IF char = 'a' OR char = 'e' OR char = 'i' OR char = 'o' OR char = 'u' OR 
+               char = 'A' OR char = 'E' OR char = 'I' OR char = 'O' OR char = 'U' THEN
+                vowel_count ← vowel_count + 1
+            END IF
+            
+            // Count words
+            IF char ≠ ' ' THEN
+                IF in_word = FALSE THEN
+                    word_count ← word_count + 1
+                    in_word ← TRUE
+                END IF
+            ELSE
+                in_word ← FALSE
+            END IF
+            
+        END IF
+        
+    UNTIL char = '.'
+    
+    // Display results
+    DISPLAY "Sentence length:", length
+    DISPLAY "Number of words:", word_count
+    DISPLAY "Number of vowels:", vowel_count
+    
+END ALGORITHM
